@@ -6,9 +6,10 @@
 -- theme depth/hierarchy instead of one flat color per hue.
 --
 -- red/blue/yellow/teal/green tiers are sourced straight from
--- metalelf0/base16-black-metal-scheme variants: each variant pairs a
--- base0A/base0B accent, and base08 (a muted teal) is constant across
--- every single variant, so it doubles as the family's mid tone.
+-- metalelf0/base16-black-metal-scheme (MIT, Copyright 2020 Andrea
+-- Schiavini) variants: each variant pairs a base0A/base0B accent, and
+-- base08 (a muted teal) is constant across every single variant, so it
+-- doubles as the family's mid tone. See LICENSE for the full notice.
 
 local c = {
 	bg = "#000000",
