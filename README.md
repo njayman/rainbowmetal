@@ -51,6 +51,29 @@ in `~/.config/kitty/kitty.conf`:
 include themes/rainbowmetal.conf
 ```
 
+## Desktop (wofi, waybar, GTK, Kvantum)
+
+`nvim --headless -l scripts/generate_desktop.lua` writes:
+
+- `wofi/style.css`: compact launcher. Symlink to `~/.config/wofi/style.css`.
+  Set `no_actions=false` in the wofi config to list desktop actions
+  (New Window, New Private Window, ...) under each app.
+- `gtk/rainbowmetal.css`: `@define-color` for every palette key. Symlink it as
+  `~/.config/waybar/colors.css` and use `@red`, `@bg_alt`, ... in waybar styles.
+
+GTK 3/4 and Kvantum themes are recolored from an installed
+[Colloid](https://github.com/vinceliuice/Colloid-gtk-theme) dark theme (black
+tweak). Colloid is GPL-3.0, so the output is built locally and not shipped here:
+
+```
+nvim --headless -l scripts/derive_colloid.lua gtk     ~/.themes/Colloid-Dark    ~/.themes/Rainbowmetal-Dark
+nvim --headless -l scripts/derive_colloid.lua kvantum ~/.config/Kvantum/Colloid ~/.config/Kvantum/Rainbowmetal
+```
+
+Then select `Rainbowmetal-Dark` as the GTK theme (`gtk-theme-name`,
+`GTK_THEME`) and `Rainbowmetal` as the Kvantum theme. Keep the `-Dark` suffix:
+WebKitGTK/Tauri apps use it to detect dark mode.
+
 ## Credits
 
 Red, blue, yellow, teal, and green base values are taken from
